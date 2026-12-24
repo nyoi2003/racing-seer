@@ -154,6 +154,12 @@ body.ty .dk,body.pad .dk{display:none}
 .ph b{display:block;font-size:14px;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ph small{display:block;font-size:12px;color:var(--on2);line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ph small.er{color:#ffb0a3}
 .sp0{display:flex;gap:6px;overflow-x:auto;margin-bottom:6px!important;scrollbar-width:none}.sp0::-webkit-scrollbar{display:none}.sp0 button{flex:none;height:38px;font-size:13px;padding:0 12px;background:var(--dk3)}.sp0 button.on{background:var(--on);color:var(--dk)}
 .kb{display:grid;grid-template-columns:minmax(0,1fr) 78px;gap:6px}.kg{display:grid;gap:6px;grid-auto-rows:48px}.kg.sc{max-height:210px;overflow-y:auto}.kg button{height:48px;padding:0 2px;font-size:15px}.kg .k{font:600 24px "Barlow Condensed","Arial Narrow",sans-serif}.kg button:active{background:var(--dk3)}
+.kl{min-width:0}.kh .kl{display:flex;flex-direction:column;gap:6px;justify-content:flex-end}.kh .ks{align-content:end}
+.hc{display:flex;align-items:center;justify-content:space-between;gap:8px;height:32px;margin-bottom:6px!important;padding:0 2px 0 6px;font-size:13px;color:var(--on2)}.hc span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hc b{font-size:15px;color:var(--on)}.hc button{flex:none;height:32px;padding:0 12px;font-size:12px;display:flex;align-items:center;gap:5px;border-radius:16px;position:relative}.hc button::after{content:"";position:absolute;inset:-6px 0}.hc svg{width:14px;height:14px}
+.hb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:48px;gap:6px;height:102px}.hb.h1r{height:48px}.hb button{height:48px;padding:0 9px;text-align:left;background:var(--dk3);display:grid;align-content:center;gap:1px;line-height:1.3}.hb span,.hb small,.hr span,.hr small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hb span{font-size:14px;font-weight:700}.hb small{font-size:11px;color:var(--on2);letter-spacing:-.02em}.hb small b{font-size:13.5px;letter-spacing:0;color:var(--on);font-weight:600}.hb i,.hr i{font-style:normal;font-size:11px;font-weight:700;margin-right:4px;color:#7fe0ae}.hb button:active{background:#1f8f5c}.hb button.sel{box-shadow:inset 0 0 0 2px #7fe0ae}.hb p{grid-column:1/-1;margin:0;align-self:center;padding:0 10px;font-size:12.5px;line-height:1.6;color:var(--on2);text-align:center}
+.hf{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 2px}.hf button{height:38px;padding:0 11px;font-size:13px;border-radius:19px}.hf small{font-size:13px;color:var(--mu)}.hf .on{background:var(--ac);color:var(--oa);border-color:transparent}.hf .on small{color:inherit}#hli .lb2{margin:14px 0 6px}.hg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.hr{height:56px;padding:0 11px;text-align:left;display:grid;align-content:center;gap:2px;line-height:1.35;background:var(--sf);border-color:transparent}.hr span{font-size:15px;font-weight:700}.hr small{font-size:12px;color:var(--mu)}.hr small b{font-size:14px;color:var(--tx);font-weight:600}.hr i{color:var(--ac)}
+.hr em{font-style:normal}.hf .z0{opacity:.45}.kd{display:grid;justify-items:center;line-height:1.1;white-space:nowrap}.kd i{font-style:normal;font-size:11px;color:#9fdcb9}.kd b{font-size:21px;font-weight:600}.kd.dt i{color:#e0b483}
+@media(max-width:359px){.hr em{display:none}.hb button{padding:0 7px}.hb span{font-size:13px}.hb small{font-size:10px}.hb small b{font-size:12px}.hr{padding:0 8px}.hr small{font-size:11px}}
 .kg .km{color:#a9d0fb}.kg .kf{color:#ffb3cd}.kg .sak{font-size:21px;letter-spacing:-.02em}@media(max-width:359px){.kg .sak{font-size:17px}}.kg button.us{color:var(--on2);opacity:.5}.kg button.sel{box-shadow:inset 0 0 0 2px #7fe0ae}.ks{display:grid;gap:6px;grid-auto-rows:48px}.ks button{height:48px;padding:0;font-size:13px;display:grid;place-content:center}.ks .nx{background:#1f8f5c;color:#fff;font-size:15px;font-weight:700}
 .shk{animation:shk .3s}@keyframes shk{25%{transform:translateX(-5px)}60%{transform:translateX(4px)}85%{transform:translateX(-2px)}}
 body.pad{padding-bottom:360px}
@@ -929,7 +935,7 @@ const ageUp=()=>{const Y=yNow();Object.values(HDB).forEach(r=>{if(r.sa&&r.sy!==Y
 /* --- メモは1走100文字まで（絵文字なども1文字と数える） --- */
 const MM=100,mmN=s=>[...String(s||'')].length,mmT=s=>{const a=[...String(s||'').replace(/\r/g,'').replace(/\n{2,}/g,'\n')];return a.length>MM?a.slice(0,MM).join(''):a.join('')};
 let hT=0,cT=0;const HD=new Set(),SHX=new Set();
-function hStore(k){if(k)HD.add(k);clearTimeout(hT);hT=setTimeout(()=>{try{LS.setItem(HK,JSON.stringify({h:HDB,d:HDEL}))}catch(e){svd('馬データの保存領域がいっぱいです',1)}},250);clearTimeout(cT);cT=setTimeout(hCloud,1500);if(document.body.dataset.l==='d'&&!DK&&!DHO)dList()}
+function hStore(k){HX=null;if(k)HD.add(k);clearTimeout(hT);hT=setTimeout(()=>{try{LS.setItem(HK,JSON.stringify({h:HDB,d:HDEL}))}catch(e){svd('馬データの保存領域がいっぱいです',1)}},250);clearTimeout(cT);cT=setTimeout(hCloud,1500);if(document.body.dataset.l==='d'&&!DK&&!DHO)dList()}
 const shard=k=>{let s=0;for(const c of k)s=(s*31+c.codePointAt(0))%9973;return s%HN};
 // クラウドは32の文書に分け、変わった馬だけを部分更新する（別の端末の更新を消さないため）
 function hCloud(){if(!DBH||!HD.size)return;const G={};HD.forEach(k=>{(G[shard(k)]=G[shard(k)]||{})[k]=JSON.stringify(HDB[k]||{del:HDEL[k]||Date.now()})});HD.clear();
@@ -1130,7 +1136,7 @@ const cellAt=(i,k)=>document.querySelector(`${CX==='d'?'#dh':'#tb'} .ce[data-i="
 function openPad(i,k){
  leave();const h=ho(i);if(!h)return closePad();
  const x=k[0]==='x'?'x':'';if(k===x+'rd'&&!h[x+'rt'])k=x+'rt';
- PC={i,k,t:ptype(k),raw:'',ps:[],off:0,err:''};
+ PC={i,k,t:ptype(k),raw:'',ps:[],off:0,err:'',cx:CX};
  if(CX==='d'){if(i&&DOPN!==h.id){DOPN=h.id;dHorse()}}else if(GRP==='one'&&CUR!==i){CUR=i;render()}else if((GRP==='r1'||GRP==='r2')&&OPN!==i){OPN=i;render()}
  document.querySelectorAll('.ce.at').forEach(e=>e.classList.remove('at'));const c=cellAt(i,k);if(c)c.classList.add('at');
  document.body.classList.add('pad');drawPad();show(c)}
@@ -1156,17 +1162,58 @@ function go2(step,onlyEmpty){const S=seqK(),a=S.findIndex(q=>q[0]===PC.i&&q[1]==
  if(j<0)return;if(j>=S.length){if(CX==='r'&&GRP==='pos'&&PC.k==='ls'){closePad();toast('出遅れ率の最後まで入力しました')}else fin();return}openPad(...S[j])}
 function fin(msg){if(CX==='d'){closePad();toast(msg||'最後まで入力しました');return}if(GRP==='res'){closePad();toast(msg||(horses.some(h=>in3(h.o6)!=null||in3(h.o7)!=null)?'結果を記録し、平均・最高の3Fを更新しました':'結果を記録しました')+'。次のレースに追加すると、このレースが前走になります');return}const n=GPS.findIndex(g=>g[0]===GRP),nx=GPS[n+1];closePad();toast(msg||GPS[n][1]+'の最後まで入力しました',nx&&!/one|res/.test(nx[0])?()=>{GRP=nx[0];OPN=0;render();uiS();toTop()}:null,nx&&!/one|res/.test(nx[0])?nx[1]+'へ進む':'')}
 const adv=()=>{const m=PC.k.match(/^(x?)rm$/),k=PC.k;if(m&&!emp([PC.i,m[1]+'rw'])){PC.k=m[1]+'rw'}go2(1);};
-/* 入力済みのレースを引用（クラス・競馬場・距離・馬場・レースの時計をまとめて埋める） */
-const RK0=['rg','r1','rt','rd','rb','r4','r5','r8'];
-function races(){const M=new Map(),me=PC?JSON.stringify([PC.i,PC.k[0]==='x']):'',addR=(h,x,i,w)=>{const o={};RK0.forEach(k=>o[k]=h[x+k]||'');o.n=h[x?'n2':'n1']||'';if(!o.rt||!o.rd||!(o.r1||o.r8))return;if(JSON.stringify([i,!!x])===me)return;const key=[o.r1,o.rt,o.rd,o.r8].join('|'),v=M.get(key);if(v){v.c+=w;RK0.concat('n').forEach(k=>{if(!v.o[k])v.o[k]=o[k]})}else M.set(key,{o,c:w})};
- horses.forEach((h,i)=>{addR(h,'',i,100);addR(h,'x',i,100)});const d=store()||{};Object.keys(d).sort((a,b)=>(d[b].ts||0)-(d[a].ts||0)).slice(0,12).forEach((s,j)=>(d[s].h||[]).forEach(h=>{addR(h,'',-1,1/(j+2));addR(h,'x',-1,1/(j+2))}));
- return [...M.values()].sort((a,b)=>b.c-a.c).slice(0,40).map(v=>v.o)}
-let RC=[];
-function useRace(j){const o=RC[j],i=PC.i,x=PC.k[0]==='x'?'x':'',h=ho(i);RK0.forEach(k=>{if(o[k])h[x+k]=o[k]});if(o.n)h[x?'n2':'n1']=o.n;redraw();badAll();if(CX==='d')dSave();else{autoSave();rowSum(i)}
- PC.k=x+'rb';const S=seqK(),a=S.findIndex(q=>q[0]===i&&q[1]===x+'rg'),K=rk(x),e=S.slice(a,a+K.length).find(emp);toast('レースの情報をまとめて入れました');if(e)openPad(...e);else go2(1)}
+/* ===== レース履歴: 一度入れたレースの条件（クラス・競馬場・距離・馬場・頭数・レースの時計）をまとめて入れる =====
+   横に並べず、合いそうな4件だけを出す。クラス→競馬場→距離と選ぶたびに、その条件の履歴だけに絞る */
+const RK0=['rg','r1','rt','rd','rb','r4','r5','r8'],HF=['rg','rt','rd'],rcK=o=>[o.r1,o.rt,o.rd,o.r8].join('|'),oOf=(h,x)=>{const o={};RK0.forEach(k=>o[k]=val(h[x+k]));o.n=val(h[x?'n2':'n1']);return o.rt&&o.rd&&(o.r1||o.r8)?o:null};
+let HX=null;
+// 2歳戦かどうか: クラスを選んでいればそれで、なければ新馬・未勝利を走ったばかりの馬の割合で見る
+const is2=(kc,H)=>{if(kc)return /^2歳/.test(kc);const A=H.filter(h=>h.rg||h.xrg),b=A.filter(h=>/^(新馬|未勝利)$/.test(h.rg)||/^(新馬|未勝利)$/.test(h.xrg)).length;return b>0&&b>=A.length/3};
+// 馬データと保存したレースから集めた履歴。同じレースは1つにまとめ、使った馬の数と新しさを持つ
+function hxAll(){if(HX)return HX;const M=new Map(),add=(o,n,t,y)=>{if(!o)return;const k=rcK(o);let v=M.get(k);if(!v)M.set(k,v={o:{...o},S:new Set(),t,y:0,c:0});v.S.add(n);v.c++;if(y)v.y++;v.t=Math.max(v.t,t);RK0.concat('n').forEach(q=>{if(!v.o[q])v.o[q]=o[q]})};
+  // y=2歳馬が使った回数。2歳戦かどうかの見分けに使う
+ const d=store()||{},yS=Object.fromEntries(Object.keys(d).map(s=>[s,is2(d[s].kc,d[s].h||[])])),yH=new Set();Object.keys(d).forEach(s=>{if(yS[s])(d[s].h||[]).forEach(h=>yH.add(nk(h.n)))});
+ Object.keys(HDB).forEach(k=>{const Z=HDB[k].runs;Z.forEach((z,j)=>{if(!z.w)add(oOf(z,''),k,z.o||0,yH.has(k)||Z.slice(j,j+4).some(q=>q.rg==='新馬'))})});
+ Object.keys(d).forEach(s=>(d[s].h||[]).forEach(h=>{const n=nk(h.n),t=d[s].ro||(d[s].ts||0)/864e5;add(oOf(h,''),n,t-14,yS[s]);add(oOf(h,'x'),n,t-42,yS[s])}));
+ return HX=M}
+// 同じレースの書き方違いを1つにまとめる: ①時計だけ空 ②名前だけ違う（コース・時計・クラス・頭数などが一致。例: JCとジャパンC）
+function hxMerge(M){const eq=(p,q)=>!p||!q||p===q,G=new Map(),put=(g,k)=>{(G.get(g)||G.set(g,[]).get(g)).push(k)},join=(k,k2)=>{const v=M.get(k),u=M.get(k2);M.set(k,{...v,o:{...u.o,...Object.fromEntries(Object.entries(v.o).filter(z=>z[1]))},S:new Set([...v.S,...u.S]),ks:v.ks.concat(u.ks),t:Math.max(v.t,u.t),a:v.a+u.a,b:v.b+u.b});M.delete(k2)};
+ M.forEach((v,k)=>{if(v.o.r8)put([v.o.rt,v.o.rd,v.o.r8,v.o.rg].join('|'),k)});G.forEach(L=>{if(L.length<2)return;L.sort((p,q)=>M.get(q).S.size-M.get(p).S.size||q.length-p.length);for(let i=0;i<L.length;i++)for(let j=L.length-1;j>i;j--){const p=M.get(L[i]).o,q=M.get(L[j]).o;if(eq(p.n,q.n)&&eq(p.rb,q.rb)&&eq(p.r4,q.r4)&&eq(p.r5,q.r5)){join(L[i],L[j]);L.splice(j,1)}}});
+ G.clear();M.forEach((v,k)=>{if(v.o.r1&&!/^(新馬|未勝利|\d勝)/.test(v.o.r1))put([v.o.r1,v.o.rt,v.o.rd].join('|'),k)});G.forEach(L=>{const e=L.filter(k=>!M.get(k).o.r8),f=L.filter(k=>M.get(k).o.r8);if(e.length===1&&f.length===1)join(f[0],e[0])});return M}
+function races(P=PC){const x=P&&P.k[0]==='x'?'x':'',M=new Map(),i0=P?P.i:-1,r=P&&P.cx==='r',me=r?nk((horses[i0]||{}).n):'';
+ hxAll().forEach((v,k)=>M.set(k,{o:v.o,S:v.S,t:v.t,a:0,b:0,ks:[k],y:v.y,c:v.c}));
+ // いま入力中のレースで、ほかの馬に入れたもの（同じ欄=a、もう一方の欄=b）
+ if(r)horses.forEach((h,i)=>['','x'].forEach(y=>{if(i===i0&&y===x)return;const o=oOf(h,y);if(!o)return;const k=rcK(o),v=M.get(k)||{o,S:new Set(),t:raceO(),a:0,b:0,ks:[k]};if(!M.has(k))M.set(k,v);if(i!==i0)v[y===x?'a':'b']++}));
+ hxMerge(M);if(r&&horses[i0]){const q=oOf(horses[i0],x?'':'x');if(q)M.forEach((v,k)=>{if(v.ks.includes(rcK(q)))M.delete(k)})}
+ const sf=curC().dt?'d':'t',D=getD(),y2=is2($('#kc').value,horses);
+ const cu=r&&horses[i0]&&oOf(horses[i0],x),ck=cu&&rcK(cu);
+ // いま入れてある内容そのもの（ほかの馬は使っていない）は候補から外す
+ const L=[];M.forEach((v,k)=>{const s=[...v.S].filter(n=>n!==me).length;if(v.ks.includes(ck)&&!v.a&&!v.b&&!s)return;const n1=/^(新馬|未勝利)$/.test(v.o.rg)||/2歳/.test(v.o.r1)||v.y>v.c/2;
+  v.s=!r?0:(v.a?2+Math.log(v.a+1):0)+(v.b?1.5+.5*Math.log(v.b+1):0)+.25*Math.min(4,s)+(sfOf(v.o.rd)===sf?1:0)-2.5*Math.abs(Math.log(dist0(v.o.rd)/D))-(n1!==y2&&!v.a&&!v.b?2.5:0);L.push(v)});
+ return L.sort((p,q)=>q.s-p.s||q.t-p.t)}
+let RC=[],HSX=null;
+// 入力中の欄より前に選んだ条件（クラス・競馬場・距離）で絞る
+const hFlt=P=>{const q=P.k.replace(/^x/,''),x=P.k[0]==='x'?'x':'',h=ho(P.i),n=q==='rb'?3:HF.indexOf(q);return HF.slice(0,n).filter(k=>val(h[x+k])).map(k=>[k,val(h[x+k])])};
+const hCo=o=>`${o.rt}${o.rd.replace(' ','').replace(/(\d+)/,'<b class="nu">$1</b>')}${o.r8?` <b class="nu">${o.r8}</b>`:''}`,hNm=o=>o.r1||o.rg||'レース名なし',hTg=o=>o.rg&&!hNm(o).startsWith(o.rg)?`<i>${o.rg}</i>`:'',hAl=o=>[hNm(o),o.rg&&o.rg!==o.r1?o.rg:'',o.rt+o.rd,o.r8&&'時計'+o.r8].filter(Boolean).join(' ');
+function hist(){const {k}=PC,q=k.replace(/^x/,'');if(PC.i<0||!/^r[gtdb]$/.test(q))return null;
+ const F=hFlt(PC);if(!PC.hx)PC.hx=races(PC);const all=PC.hx;const V=all.filter(v=>F.every(([f,w])=>v.o[f]===w));RC=V.map(v=>v.o);const L=V.slice(0,q==='rd'?2:4),h=ho(PC.i),x=k[0]==='x'?'x':'',cu=oOf(h,x),ck=cu&&rcK(cu),lab=F.map(z=>z[1]).join('・');
+ if(q==='rd'&&!RC.length)return {cap:'',box:''};
+ return {cap:`<div class="hc"><span>${all.length?(lab?esc(lab)+'の履歴 ':'レース履歴 ')+`<b class="nu">${RC.length}</b>件`:'レース履歴'}</span>${all.length?`<button data-hs="1">${ic('src')}すべてから探す</button>`:''}</div>`,
+  box:`<div class="hb ${q==='rd'?'h1r':''}">${L.length?L.map(({o,ks},j)=>`<button data-rc="${j}" class="${ks.includes(ck)?'sel':''}" aria-label="履歴 ${esc(hAl(o))}"><span>${hTg(o)}${esc(hNm(o))}</span><small>${hCo(o)}</small></button>`).join(''):`<p>${all.length?'この条件の履歴はありません。下から選んで進んでください':'入力したレースがここに並び、次の馬から1回で入れられます'}</p>`}</div>`}}
+function useRace(o){const i=PC.i,x=PC.k[0]==='x'?'x':'',h=ho(i),same=['r1','rt','rd'].every(k=>!val(h[x+k])||val(h[x+k])===o[k]);
+ // 別のレースに選び直したときは、前に入っていたレース側の値を残さない
+ RK0.forEach(k=>{if(o[k]||!same)h[x+k]=o[k]||''});if(o.n||!same)h[x?'n2':'n1']=o.n||'';const m=+h[x+'rm'],n=+h[x?'n2':'n1'];if(m>0&&n>=m)h[x+'rw']=String(frameOf(m,n));redraw();badAll();if(CX==='d')dSave();else{autoSave();rowSum(i)}
+ PC.k=x+'rb';const S=seqK(),a=S.findIndex(q=>q[0]===i&&q[1]===x+'rg'),K=rk(x),e=S.slice(a,a+K.length).find(emp);toast(hNm(o)+'の条件をまとめて入れました');if(e)openPad(...e);else closePad()}
+/* すべての履歴: 名前・競馬場・距離の検索と、クラス・芝ダートの絞り込み */
+function hSheet(){const F=Object.fromEntries(hFlt(PC));HSX={i:PC.i,k:PC.k,cx:CX,L:PC.hx||races(PC),g:F.rg||'',s:'',all:0};const X=HSX;closePad();
+ sheet('レース履歴',`<div class="sb"><svg class="i" aria-hidden="true"><use href="#i-src"/></svg><input id="hq" type="search" placeholder="レース名・競馬場・距離" aria-label="レース履歴を検索" autocomplete="off" enterkeyhint="search"></div><div class="hf" id="hfl"></div><div id="hli"></div>`);
+ if(F.rt)$('#hq').value=F.rt;hList();$('#hq').oninput=()=>{X.all=0;hList()};$('#hq').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();e.target.blur()}};
+ $('#shb').onclick=e=>{const b=e.target.closest('button');if(!b||HSX!==X||!$('#hli'))return;const d=b.dataset;if(d.hg!==undefined){X.g=X.g===d.hg?'':d.hg;X.all=0;hList()}else if(d.hsf){X.s=X.s===d.hsf?'':d.hsf;X.all=0;hList()}else if(d.hmo){X.all=1;hList()}else if(d.hu!==undefined){const o=X.V[+d.hu];unsheet();CX=X.cx;openPad(X.i,X.k);if(PC)useRace(o)}}}
+function hList(){const X=HSX,T=z2h($('#hq').value).split(/[\s　]+/).filter(Boolean).map(fold),hit=v=>{const t=fold([v.o.r1,v.o.rg,v.o.rt+v.o.rd.replace(' ',''),v.o.r8].join(' '));return T.every(q=>t.includes(q))},Q=X.L.filter(hit),B=Q.filter(v=>(!X.g||v.o.rg===X.g)&&(!X.s||sfOf(v.o.rd)===X.s)),c=(l,on,d,n)=>`<button ${d} class="${on?'on':''} ${n===0?'z0':''}" aria-pressed="${on}">${l}${n!=null?` <small class="nu">${n}</small>`:''}</button>`,gs=GR.filter(g=>X.L.some(v=>v.o.rg===g));
+ $('#hfl').innerHTML=gs.map(g=>c(g,X.g===g,`data-hg="${g}"`,Q.filter(v=>v.o.rg===g&&(!X.s||sfOf(v.o.rd)===X.s)).length)).join('')+c('芝',X.s==='t','data-hsf="t"')+c('ダート',X.s==='d','data-hsf="d"');
+ const now=B.filter(v=>v.a||v.b),old=B.filter(v=>!(v.a||v.b)).sort((p,q)=>q.t-p.t),lim=X.all?1e9:60;X.V=now.concat(old).map(v=>v.o);const row=(v,j)=>`<button class="hr" data-hu="${j}" aria-label="${esc(hAl(v.o))}"><span>${hTg(v.o)}${esc(hNm(v.o))}</span><small>${hCo(v.o)}${v.o.n?`<em> ${v.o.n}頭</em>`:''}</small></button>`;
+ $('#hli').innerHTML=(now.length?`<p class="lb2">このレースで入力済み</p><div class="hg">${now.map(row).join('')}</div>`:'')+(old.length?`<p class="lb2">${now.length?'これまでに入力したレース':'新しい順'}</p><div class="hg">${old.slice(0,lim).map((v,j)=>row(v,now.length+j)).join('')}</div>${old.length>lim?`<button data-hmo="1" style="width:100%;margin-top:8px">残り${old.length-lim}件も表示</button>`:''}`:'')||'<div class="em">当てはまる履歴はありません</div>'}
 const calc9=(h,x)=>{const t=tsec(h[x+'r8']),d=nums(h[x+'r3']||'')[0],p=nums(h[x+'r2']||'')[0];return t>40&&p!=null&&(p===1||d!=null)?t+(p===1?0:d):null};
 function strip(){const {i,k,t}=PC,h=ho(i),x=k[0]==='x'?'x':'',q=k.replace(/^x/,'');
- if(q==='rg'){RC=races();return RC.length?`<div class="sp0" aria-label="入力済みのレースから引用">${RC.map((o,j)=>`<button data-rc="${j}">${esc([o.r1||o.rg,o.rt+o.rd,o.r8].filter(Boolean).join(' '))}</button>`).join('')}</div>`:''}
  if(q==='r9'||q==='o9'){const v=q==='o9'?calcO(h):calc9(h,x);return v?`<div class="sp0"><button data-pv="${fmtT(v)}">計算した時計 ${fmtT(v)} を入れる</button></div>`:''}
  if(t==='mg')return `<div class="sp0">${[0,2,4,6].map(o=>`<button data-of="${o}" class="${PC.off===o?'on':''}">${o}.0〜${o+1}.9秒</button>`).join('')}</div>`;
  return ''}
@@ -1180,10 +1227,10 @@ function drawPad(){
  else if(t==='fr'){c=4;g=seq(1,8).map(d=>B(d,d).replace('<button',`<button style="background:${GC[d-1][0]};color:${GC[d-1][1]}"`)).join('')+'<button data-cl="1">空欄</button>'}
  else if(t==='wt')g=seq(51,60).map(d=>B(d,d)).join('')+seq(51.5,60.5).map(d=>B(d.toFixed(1),d.toFixed(1))).join('');
  else if(t==='mg')g=seq(0,19).map(d=>B((off+d/10).toFixed(1),(off+d/10).toFixed(1))).join('');
- else if(t==='op'){const O=opsOf(h,k);c=/r[gt]$/.test(k)?5:/rb$/.test(k)?2:4;g=O.map(o=>B(esc(o),o,'')).join('')}
+ else if(t==='op'){const O=opsOf(h,k);c=/r[gt]$/.test(k)?5:/rb$/.test(k)?2:4;g=O.map(o=>B(/rd$/.test(k)?o.replace(/^(\D+)(\d+) ?(.*)$/,(_,a,b,c)=>`<span class="kd ${a==='ダ'?'dt':''}"><b class="nu">${b}</b><i>${a==='ダ'?'ダート':a+(c?'・'+c:'')}</i></span>`):esc(o),o,'')).join('')}
  const cur=t==='pc'?pcV(raw||v):raw?(t==='t3'?raw.slice(0,2).padEnd(2,'·')+'.'+(raw[2]||'·'):raw.length<4?raw.padEnd(4,'·').replace(/^(.)(..)(.)$/,'$1:$2.$3'):raw):ps.length?ps.join('-'):v;
- const op=(t==='op');
- $('#pd').innerHTML=`<div class="ph">${bdg(i)}<div class="${err?'shk':''}"><b>${esc(ttl(h,i))}</b><small class="${err?'er':''}">${esc(err||labOf(k,i))}${err?'':' '+(cur?'<span class="nu" style="color:var(--on);font-size:15px">'+esc(cur)+'</span>':'未入力')}</small></div>${CX==='r'&&k!=='ls'&&['f3','base','pos','res'].includes(GRP)?`<button data-dr="1" aria-label="進む方向を変える">${dirOf()==='d'?'↓ 次の馬':'→ 次の項目'}</button>`:'<i></i>'}${t==='t3'||t==='tm'||t==='pc'?'<i></i>':'<button data-tx="1" aria-label="文字で入力">文字</button>'}<button class="ok" data-ok="1">完了</button></div>${strip()}<div class="kb"><div class="kg ${op&&/rd$/.test(k)?'sc':''}" style="grid-template-columns:repeat(${c},minmax(0,1fr))">${g}</div><div class="ks"><button data-bs="1" aria-label="1つ消す">⌫ 消す</button><button data-mv="-1">‹ 戻る</button><button data-em="1">未入力へ</button><button class="nx" data-mv="1">次へ ›</button></div></div>`;
+ const op=(t==='op'),H=op?hist():null;
+ $('#pd').innerHTML=`<div class="ph">${bdg(i)}<div class="${err?'shk':''}"><b>${esc(ttl(h,i))}</b><small class="${err?'er':''}">${esc(err||labOf(k,i))}${err?'':' '+(cur?'<span class="nu" style="color:var(--on);font-size:15px">'+esc(cur)+'</span>':'未入力')}</small></div>${CX==='r'&&k!=='ls'&&['f3','base','pos','res'].includes(GRP)?`<button data-dr="1" aria-label="進む方向を変える">${dirOf()==='d'?'↓ 次の馬':'→ 次の項目'}</button>`:'<i></i>'}${t==='t3'||t==='tm'||t==='pc'?'<i></i>':'<button data-tx="1" aria-label="文字で入力">文字</button>'}<button class="ok" data-ok="1">完了</button></div>${H?H.cap:strip()}<div class="kb ${H?'kh':''}"><div class="kl">${H?H.box:''}<div class="kg ${op&&/rd$/.test(k)?'sc':''}" style="grid-template-columns:repeat(${c},minmax(0,1fr))">${g}</div></div><div class="ks"><button data-bs="1" aria-label="1つ消す">⌫ 消す</button><button data-mv="-1">‹ 戻る</button><button data-em="1">未入力へ</button><button class="nx" data-mv="1">次へ ›</button></div></div>`;
  $('#pd').hidden=false}
 function live(){const c=cellAt(PC.i,PC.k);if(c){c.textContent=PC.t==='t3'?PC.raw.slice(0,2)+(PC.raw.length>1?'.':'')+(PC.raw[2]||''):PC.t==='tm'?PC.raw:PC.ps.join('-');c.classList.remove('jp','bad')}}
 // 出遅れ率は1文字ごとに%付きで入る。続きの数字がありえなくなったら（0、11〜99、100）次へ進む
@@ -1201,13 +1248,14 @@ function padKey(b){const d=b.dataset,P=PC;if(!P)return;
  else if(d.cl){P.raw='';P.ps=[];put('');adv()}
  else if(d.bs)back();else if(d.mv)go2(+d.mv);else if(d.em)go2(1,true);else if(d.ok)closePad();
  else if(d.of!==undefined){P.off=+d.of;drawPad()}
- else if(d.rc!==undefined)useRace(+d.rc);
+ else if(d.rc!==undefined)useRace(RC[+d.rc]);
+ else if(d.hs)hSheet();
  else if(d.dr){ui.dir={...(ui.dir||{}),[GRP]:dirOf()==='d'?'r':'d'};uiS();drawPad()}
  else if(d.tx){const {i,k}=P;closePad();openTx(i,k)}}
 // 数字キーは触れた瞬間に反応、横に流せる一覧は離したときに反応
 // （パッドが切り替わった直後のタップが、下に現れたボタンへ抜けないように止める）
 let PT0=-9999,PND=null;
-document.addEventListener('pointerdown',e=>{PND=null;const b=e.target.closest&&e.target.closest('#pd button');if(!b){PT0=-9999;return}if(b.closest('.sp0,.sc')||b.dataset.tx||b.dataset.ok){PND=b;PT0=-9999;return}e.preventDefault();PT0=performance.now();padKey(b)},true);
+document.addEventListener('pointerdown',e=>{PND=null;const b=e.target.closest&&e.target.closest('#pd button');if(!b){PT0=-9999;return}if(b.closest('.sp0,.sc')||b.dataset.tx||b.dataset.ok||b.dataset.hs){PND=b;PT0=-9999;return}e.preventDefault();PT0=performance.now();padKey(b)},true);
 document.addEventListener('click',e=>{const now=performance.now(),b=e.target.closest&&e.target.closest('#pd button');if(e.detail!==0&&now-PT0<450&&!(PND&&PND===b)){e.stopPropagation();e.preventDefault();return}if(!b)return;e.stopPropagation();if(e.detail===0||PND===b){PND=null;padKey(b)}},true);
 document.addEventListener('keydown',e=>{if(!PC||e.isComposing||/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))return;const K=e.key;if(/^\d$/.test(K)&&/^(t3|tm|pc)$/.test(PC.t)){e.preventDefault();digit(K)}else if(K==='Backspace'){e.preventDefault();back()}else if(K==='Tab'){e.preventDefault();go2(e.shiftKey?-1:1)}else if(K==='Escape')closePad()});
 // 文字の入力（馬名・レース名など）はその場で入力欄に変わる
@@ -1538,7 +1586,7 @@ $('#hp').innerHTML=[
 ['レース評価値','各走のクラス・着差・時計を1600mに換算した目安の点数で、G1の勝ち馬と同じくらいの内容が100点、0.1秒の差がおよそ1点です。シミュレーションでは前走6割・2走前4割を土台にし、3走前より古い走がある馬は、全走の平均（1走だけの大敗や好走の影響を抑え、古い走・違う距離・芝ダート違いは軽くしたもの）で最大5割まで補正します。3走で25%、4走で約38%、6走で約47%が上限の目安です。'],
 ['入力パッド','数字のマスを押すと専用パッドが開きます。3Fは「346」の3回で34.6、時計は「1344」の4回で1:34.4に決まり、自動で次のマスへ進みます。進む向きはパッドの「↓ 次の馬／→ 次の項目」で切り替えます。「未経験」などの文字は「未経験」「文字入力」から入れられます。'],
 ['貼り付け','馬名と数値の一覧を貼り付けると、馬ごとに振り分けます。並びは 平均前半・平均後半・最高・同距離最高 の順か、見出し行の順に読みます。入れる前に内容を一覧で確認できます。'],
-['レースの引用','前走・2走前の「クラス」を押すと、ほかの馬や保存データに入力済みのレースが並びます。選ぶと、クラス・競馬場・距離・馬場・頭数・レースの3F・勝ち時計がまとめて入ります。'],
+['レース履歴','前走・2走前の「クラス」を押すと、一度入れたレースのうち、合いそうな4件が出ます。選ぶと、レース名・クラス・競馬場・距離・馬場・頭数・レースの3F・勝ち時計がまとめて入ります。見当たらないときは、いつもどおりクラス、競馬場、距離と押していくと、その条件の履歴だけに絞られます。「すべてから探す」では、名前での検索とクラス・芝ダートでの絞り込みができます。'],
 ['3F','上がり3Fは、平均後半:芝(ダ)最高:同距離最高を4:3:3を基本にします。芝(ダ)最高はSペースで重く、M・Hでは軽くします。最高値は好条件の記録なので、平均側に3割戻して使います。同距離最高が空欄の馬は平均後半を重視します。空欄でも動きますが、3つそろうほど精度が上がります。「未経験」などの文字も入れられます。'],
 ['3Fの自動更新','「結果」（または次のレースの「前走」）に、この馬の前半3Fと上がり3Fを入れると、馬データの3Fが自動で変わります。平均前半・平均後半は近5走を起点に、1走ずつ加えて計算し直します。芝(ダート)最高と同距離最高は、今までより速い上がりが出たときだけ更新します。芝とダートは別々に計算します。次のレースに追加した馬には、更新後の値が入ります。結果を直したり消したりすると、3Fも計算し直します。手で入れた平均は近5走分とみなし（新馬戦まで成績が分かる馬と2歳馬は実際の走数に合わせます）、馬データの「手で入れた平均の走数」で変えられます。'],
 ['通過順','前走・2走前・3走前を「3-3-2-1」の形で入れます。1角・2角の位置を使い、前走ほど重視します。下の頭数はその走の出走頭数で、割合に直して比べます。脚質・前半3F・通過順は、信頼度に応じて組み合わせて隊列を決めます。'],
@@ -1578,7 +1626,7 @@ if(!RID){RID='r'+mkid();RO=nowO();baseL()}
 dbInit();
 addEventListener('claude:export',e=>{e.detail.setRows('#dli',Object.values(HDB).map(r=>({馬名:r.n,性齢:r.sa||'',脚質:r.s||'',総合評価:fE(rs(r).ev),成績:r.runs.map(z=>[z.w?'結果待ち':'',z.dt,z.r1,z.rt,z.rd,z.r2&&z.r2+'着',z.r9,z.mm&&'メモ: '+z.mm].filter(Boolean).join(' ')).join(' / ')})));e.detail.setRows('#tb',horses.map((h,i)=>({馬番:String(h.no||''),馬名:h.n||'',性齢:h.sa||'',脚質:h.s||'',斤量:h.w||'','平均前半3F':h.f||'','平均後半3F':h.a||'','最高3F':h.b||'','同距離最高3F':h.c||'',通過順:[h.p1,h.p2,h.p3].filter(Boolean).join(' / '),前走:[h.rg,h.rt,h.rd,h.r1,h.r2&&h.r2+'着',h.mm&&'メモ: '+h.mm].filter(Boolean).join(' '),'2走前':[h.xrg,h.xrt,h.xrd,h.xr1,h.xr2&&h.xr2+'着',h.xmm&&'メモ: '+h.xmm].filter(Boolean).join(' ')})));});
 /* ===== アプリ版だけの機能: バックアップ・読み込み・ホーム画面への追加・更新 ===== */
-const BK='seer_bk',APPV='2026.12.24c';
+const BK='seer_bk',APPV='2026.12.24d';
 LS.fail=()=>svd('保存できませんでした',1);
 const bkInfo=()=>{try{return JSON.parse(LS.getItem(BK)||'{}')}catch(e){return {}}};
 const cntOf=j=>({r:Object.keys(j.slots||{}).filter(k=>k!=='自動保存').length,h:Object.keys((j.hdb||{}).h||{}).length});
