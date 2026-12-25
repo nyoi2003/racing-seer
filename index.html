@@ -1206,6 +1206,8 @@ const blankH=h=>!['f','a','b','c','p1','p2','p3','rg','rd','r2','r9','xrg','xrd'
 // 結果待ちの走に実際は出なかった馬: その走を外して近走を戻す
 function skipRun(i){const h=horses[i],r=HDB[nk(h.n)];if(!r)return;const q=r.runs.find(z=>z.id===h.i1);if(!q)return;const b=JSON.stringify(r),s=JSON.stringify(horses);r.runs=r.runs.filter(z=>z!==q);if(q.k)(r.nx=r.nx||[]).push(q.k);const e=toEntry(r);['no','g','w','sa','s','o2','o3','op','o6','o7','o9','om'].forEach(k=>{if(val(h[k]))e[k]=h[k]});horses[i]=e;r.ts=Date.now();hStore(nk(h.n));render();autoSave();toast(`${rName(q).replace('（結果待ち）','')}を外し、近走を繰り上げました`,()=>{HDB[nk(h.n)]=JSON.parse(b);hStore(nk(h.n));horses=JSON.parse(s);render();autoSave()})}
 // 保存済みのレースを開いたとき、あとからデータベースに入った結果で空欄を埋める
+// レースの近走欄と、馬データの同じ走を結び付ける。これで、あとから馬データや一覧で入れた開催日・ラップも、前に保存したレースを開いたときに出る
+function linkH(){horses.forEach(h=>{const r=HDB[nk(h.n)];if(!r)return;h.k=nk(h.n);PX.forEach(x=>{const ik='i'+pn(x),e=entRun(h,x);if(!h[ik]&&isRun(e)){const q=r.runs.find(z=>sameRun(z,e));if(q)h[ik]=q.id}})});}
 function pull(){horses.forEach(h=>{const r=HDB[nk(h.n)];if(!r)return;PX.forEach(x=>{const ik='i'+pn(x),q=h[ik]&&r.runs.find(z=>z.id===h[ik]);if(q){setEnt(h,x,q,true);h[x+'mm']=q.mm||''}});if(!saP(h.sa)&&r.sa)h.sa=saIn(r,yOf(raceO()));const z=r.runs.find(q=>q.k===RID);if(z)h.om=z.mm||'';ref3(h)})}
 /* --- 馬名の検索候補（ひらがな・小さい文字・一部だけ・1文字違いでも見つける） --- */
 const fold=s=>nk(s).replace(/[ぁ-ゖ]/g,c=>String.fromCharCode(c.charCodeAt(0)+96)).toUpperCase().replace(/[ァィゥェォッャュョヮ]/g,c=>'アイウエオツヤユヨワ'['ァィゥェォッャュョヮ'.indexOf(c)]).replace(/ヴ/g,'ブ').replace(/ヂ/g,'ジ').replace(/ヅ/g,'ズ');
@@ -1972,7 +1974,7 @@ function raceSheet(){sheet('保存したレース',`<div class="tl" style="margi
 const snap=()=>({tr:$('#trk').value,cs:$('#crs').selectedIndex,cl:$('#crs').value,kc:$('#kc').value,gs:$('#gs').value,tn:$('#tn').value,pace,h:horses,rn:$('#rname').value,id:RID,dt:RDT,ro:RO,res:RES});
 function saveNow(){syncNow();const k=$('#rname').value.trim()||'無題',s=snap(),ts=Date.now();if(store(d=>{d[k]={...s,ts}})){cloudSave(k,s,ts);slots();svd('保存済み '+hm());toast('「'+k+'」を保存しました')}}
 function applyS(s){$('#trk').value=s.tr;fillC();const op=$('#crs').options,q=[...op].findIndex(o=>o.value===s.cl),o0=s.cl===undefined&&s.tr==='東京'&&s.cs>=5?s.cs+1:(s.cs||0),o=s.cl===undefined&&((s.tr==='東京'&&o0>=6)||(s.tr==='京都'&&o0>=10))?o0+2:o0;$('#crs').selectedIndex=q>=0?q:Math.min(o,op.length-1);$('#kc').value=KCV.includes(s.kc)?s.kc:'';$('#gs').value=s.gs||'良';$('#tn').value=tbN(s.tn);showTn();pace=s.pace||'M';RID=s.id||('s:'+(s.rn||''));RDT=s.dt||'';RO=s.ro||(s.ts||Date.now())/864e5;RES=s.res?{...s.res}:{};$('#rdt').value=RDT;LRN=(s.rn||'').trim();
- horses=(s.h||[]).map(normH);if(!RDT){const z=horses.map(h=>((HDB[nk(h.n)]||{runs:[]}).runs.find(q=>q.k===RID)||{}).dt).find(Boolean);if(z)$('#rdt').value=RDT=z}$('#rname').value=s.rn||'';CUR=0;OPN=0;markG(horses);pull();showN();baseL()}
+ horses=(s.h||[]).map(normH);if(!RDT){const z=horses.map(h=>((HDB[nk(h.n)]||{runs:[]}).runs.find(q=>q.k===RID)||{}).dt).find(Boolean);if(z)$('#rdt').value=RDT=z}$('#rname').value=s.rn||'';CUR=0;OPN=0;markG(horses);linkH();pull();showN();baseL()}
 const copyS=s=>JSON.parse(JSON.stringify(s));
 function loadSlot(k){if(asT&&dirty&&AS&&$('#svd').classList.contains('w')){clearTimeout(asT);flushS()}const s=(store()||{})[k];if(!s)return;const b=copyS(snap()),dt=dirty;applyS({...copyS(s),rn:k});render();sync();slots();keepLast();toast('「'+k+'」を開きました',AS?null:()=>{applyS(b);render();sync();slots();dirty=dt})}
 let LRN='';
@@ -2045,12 +2047,12 @@ async function dbInit(){try{if(!window.claude||!claude.use)throw 0;const[db,user
  slots();csm('クラウド保存: 有効（別の端末でも同じデータを開けます）')}catch(e){csm('このスマホの中に自動で保存しています（圏外でも使えます）')}
  const n=migrate();if(HD.size||n)hStore();if(n){syncL();toast(`保存済みのレースから${Object.keys(HDB).length}頭を馬データに登録しました`)}else syncL()}
 // 開いているレースの馬に、蓄積データの番号を結び付ける
-function syncL(){markG(horses);horses.forEach(h=>{const r=HDB[nk(h.n)];if(!r)return;h.k=nk(h.n);PX.forEach(x=>{const ik='i'+pn(x),e=entRun(h,x);if(!h[ik]&&isRun(e)){const q=r.runs.find(z=>sameRun(z,e));if(q)h[ik]=q.id}})});if(!dirty){pull();render()}baseL();if(document.body.dataset.l==='d')DK?dHorse():dList();if(GRP==='one')render()}
+function syncL(){markG(horses);linkH();if(!dirty){pull();render()}baseL();if(document.body.dataset.l==='d')DK?dHorse():dList();if(GRP==='one')render()}
 if(!RID){RID='r'+mkid();RO=nowO();baseL()}
 dbInit();
 addEventListener('claude:export',e=>{e.detail.setRows('#dli',Object.values(HDB).map(r=>({馬名:r.n,性齢:r.sa||'',脚質:r.s||'',能力指数:dual(r)?'芝 '+fE(rs(r,'t').ev)+' / ダート '+fE(rs(r,'d').ev):fE(rs(r).ev),成績:r.runs.map(z=>[z.w?'結果待ち':'',z.dt,z.r1,z.rt,z.rd,z.r2&&z.r2+'着',z.r9,z.mm&&'メモ: '+z.mm].filter(Boolean).join(' ')).join(' / ')})));e.detail.setRows('#tb',horses.map((h,i)=>({馬番:String(h.no||''),馬名:h.n||'',性齢:h.sa||'',脚質:h.s||'',斤量:h.w||'','平均前半3F':h.f||'','平均後半3F':h.a||'','最高3F':h.b||'','同距離最高3F':h.c||'',通過順:[h.p1,h.p2,h.p3].filter(Boolean).join(' / '),...Object.fromEntries(PX.map(x=>[XL[x],[h[x+'dt'],h[x+'rg'],h[x+'rt'],h[x+'rd'],h[x+'r1'],h[x+'r2']&&h[x+'r2']+'着',h[x+'mm']&&'メモ: '+h[x+'mm']].filter(Boolean).join(' ')]))})));});
 /* ===== アプリ版だけの機能: バックアップ・読み込み・ホーム画面への追加・更新 ===== */
-const BK='seer_bk',APPV='2026.12.26b';
+const BK='seer_bk',APPV='2026.12.26c';
 LS.fail=()=>svd('保存できませんでした',1);
 const bkInfo=()=>{try{return JSON.parse(LS.getItem(BK)||'{}')}catch(e){return {}}};
 const cntOf=j=>({r:Object.keys(j.slots||{}).filter(k=>k!=='自動保存').length,h:Object.keys((j.hdb||{}).h||{}).length});
