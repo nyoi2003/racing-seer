@@ -98,7 +98,7 @@ input.ce,select.ce{font-size:17px}select.ce{font-size:16px;text-align-last:cente
 .rw{display:grid;gap:6px;align-items:center;padding:4px 0}.rl{padding:8px 10px}
 /* 基本: 上に馬名、下に性齢・斤量・脚質（幅があるときは1行） */
 .rb{grid-template:"no n n n" 32px "no sa kn st" 40px/44px 52px 56px minmax(0,1fr);gap:4px 6px;padding:6px 0;border-bottom:1px solid var(--bd)}.rb:last-child{border-bottom:0}
-.rb>.no{grid-area:no;height:76px;font-size:23px;padding:0}.rb>.tx{grid-area:n;height:32px}button.ce.tx{font-size:15px!important}.rb>.sa{grid-area:sa;height:40px}.rb>.kn{grid-area:kn;height:40px}.rb>.st{grid-area:st;height:40px}.rb>.st button{height:34px}.rb>.ev{grid-area:n;justify-self:end;height:32px;margin:0;padding:0 8px;border:0;background:none;display:flex;align-items:center;gap:5px;color:var(--tx)}.rb:not(.e)>[data-k=n]:not(:focus),.rb:not(.e)>button[data-k=n]{padding-right:78px!important}.rb>input[data-k=n]:focus~.ev{display:none}.ev small{font-size:11px;font-weight:500;color:var(--mu);line-height:1}.ev b{font-size:18px;line-height:1}.ev.tp b{color:var(--ac)}.ev.dm b,.ev.no b{color:var(--mu);font-weight:500}.rb .ce.no.set{border-color:rgba(120,135,125,.5)}
+.rb>.no{grid-area:no;height:76px;font-size:23px;padding:0}.rb>.tx{grid-area:n;height:32px}button.ce.tx{font-size:15px!important}.rb>.sa{grid-area:sa;height:40px}.rb>.kn{grid-area:kn;height:40px}.rb>.st{grid-area:st;height:40px}.rb>.st button{height:34px}.rb>.ev{grid-area:n;justify-self:end;height:32px;margin:0;padding:0 8px;border:0;background:none;display:flex;align-items:center;gap:5px;color:var(--tx)}.rb:not(.e)>[data-k=n]:not(:focus),.rb:not(.e)>button[data-k=n]{padding-right:78px!important}.rb>input[data-k=n]:focus~.ev{display:none}.ev small{font-size:11px;font-weight:500;color:var(--mu);line-height:1}.ev b{font-size:18px;line-height:1}.ev.evt b{color:var(--ac)}.ev.evd b,.ev.evn b{color:var(--mu);font-weight:500}.rb .ce.no.set{border-color:rgba(120,135,125,.5)}
 .rb.e{grid-template:"no n dl" 46px/44px minmax(0,1fr) 92px}.rb.e>.tx,.rb.e>.no{height:46px}.rb.e>button[data-del]{grid-area:dl}
 .ce.sa{font:600 16px "Barlow Condensed","Arial Narrow","Hiragino Sans","Noto Sans JP",sans-serif;font-size:18px}.ce.sxf{color:#b3245c}.ce.sxm{color:#1f5c99}select.ce.sa{font-size:16px;padding:0}
 /* 近走メモ */
@@ -1852,7 +1852,7 @@ function aiClick(d){if(d.ai!==undefined){AIO=AIO===+d.ai?-1:+d.ai;aiShow();const
  if(d.aic!==undefined){const y=$('#ai').getBoundingClientRect().top;AIV=d.aic?d.aic.split('|'):null;if(AIR&&AIV&&AIV[0]===AIR.v[0]&&AIV[1]===AIR.v[1])AIV=null;aiShow();if(y<0&&!wide())$('#ai').scrollIntoView({behavior:calm?'auto':'smooth',block:'start'});return true}return false}
 /* --- 基本データ欄の能力指数 --- */
 function evU(){if(GRP!=='base'||EDT)return;const L=document.querySelectorAll('#tb [data-ev]');if(!L.length)return;const D=getD(),M=horses.map(h=>abl(h,D)),ok=horses.map(h=>elig(h).ok),V=M.map(m=>m.out==null?null:toEv(m.out*1600/D)),K=rkOf(V.map((v,i)=>M[i].E.alt?null:v),ok);
- L.forEach(e=>{const i=+e.dataset.ev,v=V[i],k=K[i],t=fE(v??null),dm=!ok[i]||(M[i]&&M[i].E.alt),c='ev'+(v==null?' no':dm?' dm':k&&k<=3?' tp':'');if(e._t!==t+c){e._t=t+c;e.className=c;e.innerHTML=`<small>指数</small><b class="nu">${t}</b>`;e.setAttribute('aria-label',`${nm(horses[i],i)} 能力指数 ${v==null?'データなし':t}${dm&&v!=null?'（参考）':k?`、${k}位`:''}。1頭ずつの画面で内訳を見る`)}})}
+ L.forEach(e=>{const i=+e.dataset.ev,v=V[i],k=K[i],t=fE(v??null),dm=!ok[i]||(M[i]&&M[i].E.alt),c='ev'+(v==null?' evn':dm?' evd':k&&k<=3?' evt':'');if(e._t!==t+c){e._t=t+c;e.className=c;e.innerHTML=`<small>指数</small><b class="nu">${t}</b>`;e.setAttribute('aria-label',`${nm(horses[i],i)} 能力指数 ${v==null?'データなし':t}${dm&&v!=null?'（参考）':k?`、${k}位`:''}。1頭ずつの画面で内訳を見る`)}})}
 function showResult(r){
  const o=r.T.map((_,i)=>i).filter(i=>!r.skip[i]).sort((a,b)=>r.T[a]-r.T[b]),gap=i=>'+'+(r.T[i]-r.T[o[0]]).toFixed(1);
  const ex=r.skip.map((s,i)=>s?`${NO(r.hs[i],i)}番`:null).filter(Boolean).join('、');
@@ -2052,7 +2052,7 @@ if(!RID){RID='r'+mkid();RO=nowO();baseL()}
 dbInit();
 addEventListener('claude:export',e=>{e.detail.setRows('#dli',Object.values(HDB).map(r=>({馬名:r.n,性齢:r.sa||'',脚質:r.s||'',能力指数:dual(r)?'芝 '+fE(rs(r,'t').ev)+' / ダート '+fE(rs(r,'d').ev):fE(rs(r).ev),成績:r.runs.map(z=>[z.w?'結果待ち':'',z.dt,z.r1,z.rt,z.rd,z.r2&&z.r2+'着',z.r9,z.mm&&'メモ: '+z.mm].filter(Boolean).join(' ')).join(' / ')})));e.detail.setRows('#tb',horses.map((h,i)=>({馬番:String(h.no||''),馬名:h.n||'',性齢:h.sa||'',脚質:h.s||'',斤量:h.w||'','平均前半3F':h.f||'','平均後半3F':h.a||'','最高3F':h.b||'','同距離最高3F':h.c||'',通過順:[h.p1,h.p2,h.p3].filter(Boolean).join(' / '),...Object.fromEntries(PX.map(x=>[XL[x],[h[x+'dt'],h[x+'rg'],h[x+'rt'],h[x+'rd'],h[x+'r1'],h[x+'r2']&&h[x+'r2']+'着',h[x+'mm']&&'メモ: '+h[x+'mm']].filter(Boolean).join(' ')]))})));});
 /* ===== アプリ版だけの機能: バックアップ・読み込み・ホーム画面への追加・更新 ===== */
-const BK='seer_bk',APPV='2026.12.26c';
+const BK='seer_bk',APPV='2026.12.26d';
 LS.fail=()=>svd('保存できませんでした',1);
 const bkInfo=()=>{try{return JSON.parse(LS.getItem(BK)||'{}')}catch(e){return {}}};
 const cntOf=j=>({r:Object.keys(j.slots||{}).filter(k=>k!=='自動保存').length,h:Object.keys((j.hdb||{}).h||{}).length});
