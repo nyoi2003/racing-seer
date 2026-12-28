@@ -2286,8 +2286,8 @@ function syncL(){markG(horses);linkH();if(!dirty){pull();render()}baseL();if(doc
 if(!RID){RID='r'+mkid();RO=nowO();baseL()}
 dbInit();HR.load();BG.init();mlGo();addEventListener('resize',mlGo);document.addEventListener('visibilitychange',()=>{if(!document.hidden)mlGo()});
 addEventListener('claude:export',e=>{e.detail.setRows('#dli',Object.values(HDB).map(r=>({馬名:r.n,性齢:r.sa||'',脚質:r.s||'',能力指数:dual(r)?'芝 '+fE(rs(r,'t').ev)+' / ダート '+fE(rs(r,'d').ev):fE(rs(r).ev),成績:r.runs.map(z=>[z.w?'結果待ち':'',z.dt,z.r1,z.rt,z.rd,z.r2&&z.r2+'着',z.r9,z.mm&&'メモ: '+z.mm].filter(Boolean).join(' ')).join(' / ')})));e.detail.setRows('#tb',horses.map((h,i)=>({馬番:String(h.no||''),馬名:h.n||'',性齢:h.sa||'',脚質:h.s||'',斤量:h.w||'','平均前半3F':h.f||'','平均後半3F':h.a||'','最高3F':h.b||'','同距離最高3F':h.c||'',通過順:[h.p1,h.p2,h.p3].filter(Boolean).join(' / '),...Object.fromEntries(PX.map(x=>[XL[x],[h[x+'dt'],h[x+'rg'],h[x+'rt'],h[x+'rd'],h[x+'r1'],h[x+'r2']&&h[x+'r2']+'着',h[x+'mm']&&'メモ: '+h[x+'mm']].filter(Boolean).join(' ')]))})));});
-/* ===== アプリ版だけの機能: バックアップ・読み込み・ホーム画面への追加・更新 ===== */
-const BK='seer_bk',APPV='2026.12.28a';
+/* ===== アプリ版だけの機能: ホーム画面への追加・更新・バックアップ ===== */
+const BK='seer_bk',APPV='2026.12.29a';
 LS.fail=()=>svd('保存できませんでした',1);
 const bkInfo=()=>{try{return JSON.parse(LS.getItem(BK)||'{}')}catch(e){return {}}};
 const cntOf=j=>({r:Object.keys(j.slots||{}).filter(k=>k!=='自動保存').length,h:Object.keys((j.hdb||{}).h||{}).length});
@@ -2313,22 +2313,22 @@ function bkSheet(t,nm){const j=bkCheck(t);if(!j){toast('RACING SEERのデータ�
  sheet('データを読み込む',`<p style="margin:0 0 4px;font-weight:700;font-size:17px">レース${c.r}件・馬${c.h}頭</p><p class="m" style="margin:0 0 14px">${j.ts?new Date(j.ts).toLocaleString('ja-JP',{year:'numeric',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})+' のデータです。':''}${c.r?`<br>${esc(Object.keys(j.slots).filter(k=>k!=='自動保存').join('、'))}`:''}</p><button class="pri" id="bka" style="width:100%;height:52px;font-size:16px">${e?'読み込む':'今のデータに追加する'}</button>${e?'':'<p class="m">同じ名前のレースは新しいほうを残します。馬の成績は両方を合わせます。</p><button id="bkr" style="width:100%;margin-top:14px;color:var(--warn)">今のデータを消して、この内容に置きかえる</button>'}`);
  $('#bka').onclick=()=>{const b=stAll();const {n,add,cur}=bkMerge(j);const op=e&&j.last?j.last:null;if(op)applyS(copyS(op));else if(add.includes(cur))applyS({...copyS(j.slots[cur]),rn:cur});markG(horses);bkSeen(j);redrawAll();unsheet();toast(n.r+n.u+n.h?[n.r&&`レース${n.r}件`,n.u&&`更新${n.u}件`,n.h&&`馬${n.h}頭`].filter(Boolean).join('・')+'を読み込みました':'すべて読み込み済みでした',n.r+n.u+n.h?()=>stPut(b):null)};
  if($('#bkr'))$('#bkr').onclick=()=>{const b=stAll(),l=j.last||Object.entries(j.slots).sort((a,q)=>(q[1].ts||0)-(a[1].ts||0)).map(([k,s])=>({...s,rn:k}))[0]||snap();stPut(JSON.stringify([j.slots,(j.hdb||{}).h||{},(j.hdb||{}).d||{},l]));bkSeen(j);bkNag();unsheet();toast('この内容に置きかえました',()=>stPut(b))}}
-const bkF=document.createElement('input');bkF.type='file';bkF.accept='.json,.txt,application/json,text/plain';bkF.hidden=true;bkF.id='bkf';document.body.appendChild(bkF);
-bkF.onchange=async()=>{const f=bkF.files[0];if(!f)return;const t=await f.text();bkF.value='';bkSheet(t,f.name)};
-function bkIn(){if(ENV.ios&&!ENV.app){closePad();sheet('先にホーム画面へ追加',`<p style="margin:0 0 10px">iPhoneでは、Safariで開いた画面とホーム画面のアプリは、データの保存場所が別です。先にホーム画面へ追加し、そのアイコンから開いて読み込んでください。</p>${insHow()}<button id="bkx" style="width:100%;margin-top:14px">このままこの画面に読み込む</button>`);$('#bkx').onclick=()=>{unsheet();bkF.click()};return}bkF.click()}
+// ファイルを選ぶ部品は、持ち主が引っ越しの画面で押したときにだけ作る
+let bkE=null;const bkF=()=>{if(!bkE){bkE=document.createElement('input');bkE.type='file';bkE.accept='.json,.txt,application/json,text/plain';bkE.hidden=true;bkE.id='bkf';document.body.appendChild(bkE);bkE.onchange=async()=>{const f=bkE.files[0];if(!f)return;const t=await f.text();bkE.value='';bkSheet(t,f.name)}}bkE.click()};
+function bkIn(){if(ENV.ios&&!ENV.app){closePad();sheet('先にホーム画面へ追加',`<p style="margin:0 0 10px">iPhoneでは、Safariで開いた画面とホーム画面のアプリは、データの保存場所が別です。先にホーム画面へ追加し、そのアイコンから開いて読み込んでください。</p>${insHow()}<button id="bkx" style="width:100%;margin-top:14px">このままこの画面に読み込む</button>`);$('#bkx').onclick=()=>{unsheet();bkF()};return}bkF()}
 function bkLine(){const e=$('#bkl');if(!e)return;const b=bkInfo();e.textContent=(b.ts?'前回の書き出し: '+new Date(b.ts).toLocaleDateString('ja-JP',{year:'numeric',month:'numeric',day:'numeric'}):'まだ書き出していません')+'。データはこのスマホの中だけにあります。機種変更や故障に備えて、ときどき書き出してください。'}
-{const o=raceSheet;raceSheet=function(){o();$('#cs').insertAdjacentHTML('afterend',`<div class="bkb"><b>バックアップと引っ越し</b><div class="tl" style="margin:8px 0 0"><button data-act="bkout">データを書き出す</button><button data-act="bkin">データを読み込む</button></div><p class="m" id="bkl"></p></div>`);bkLine()}}
-// 書き出しをすすめる表示（前回から14日以上、または5レース以上増えたとき）
-function bkNag(){let e=$('#bkn');const b=bkInfo(),n=slotL().filter(([k])=>k!=='自動保存').length,nd=n>=3&&(n-(b.n||0)>=5||(b.ts?Date.now()-b.ts>12096e5&&n!==b.n:n>=5))&&!(b.z>Date.now());if(!nd){if(e)e.remove();return}if(e)return;e=document.createElement('div');e.id='bkn';e.className='cd ntc';e.innerHTML='<p><b>バックアップをおすすめします</b><br>データはこのスマホの中だけにあります。</p><button data-act="bkz">あとで</button><button class="pri" data-act="bkout">書き出す</button>';$('#p1').prepend(e)}
+// 引っ越しの画面は、初めての人が迷わないよう画面には出さない。「出走馬」の画面の「入力のしかたと計算への使われ方」の最後にある版の番号を、続けて5回押すと開く
+function bkOpen(){closePad();sheet('バックアップと引っ越し','<div class="tl"><button data-act="bkout">データを書き出す</button><button data-act="bkin">データを読み込む</button></div><p class="m" id="bkl"></p>');bkLine()}
+{let n=0,t=0;document.addEventListener('click',e=>{if(!e.target.closest||!e.target.closest('#apv'))return;const d=Date.now();n=d-t<900?n+1:1;t=d;if(n>=5){n=0;bkOpen()}})}
+// 書き出しをすすめる表示（書き出しか読み込みを使ったことのある端末だけ。前回から14日以上、または5レース以上増えたとき）
+function bkNag(){let e=$('#bkn');const b=bkInfo(),n=slotL().filter(([k])=>k!=='自動保存').length,nd=b.ts&&n>=3&&(n-(b.n||0)>=5||Date.now()-b.ts>12096e5&&n!==b.n)&&!(b.z>Date.now());if(!nd){if(e)e.remove();return}if(e)return;e=document.createElement('div');e.id='bkn';e.className='cd ntc';e.innerHTML='<p><b>バックアップをおすすめします</b><br>データはこのスマホの中だけにあります。</p><button data-act="bkz">あとで</button><button class="pri" data-act="bkout">書き出す</button>';$('#p1').prepend(e)}
 /* --- ホーム画面への追加 --- */
 const insHow=()=>`<ol class="how">${ENV.ios?'<li>画面下（または右上の「…」）の共有ボタン <svg viewBox="0 0 24 24" class="i" aria-hidden="true"><path d="M12 15V3.500M8 7l4-3.500L16 7M7 10.500H5.500v10h13v-10H17"/></svg> を押す</li><li>「ホーム画面に追加」を選ぶ</li><li>「Webアプリとして開く」が出たら、オンのまま「追加」を押す</li>':'<li>ブラウザ右上のメニュー（︙）を押す</li><li>「ホーム画面に追加」または「アプリをインストール」を選ぶ</li>'}</ol>`;
 function insCard(){let e=$('#ins');if(ENV.app||ui.ins){if(e)e.remove();return}if(!e){e=document.createElement('div');e.id='ins';e.className='cd';$('#p1').prepend(e)}e.innerHTML=`<h2>ホーム画面に追加して使う</h2><p style="margin:0 0 6px;font-size:14px">アイコンから全画面で開き、圏外でも使えます。</p>${BIP?'':insHow()}<div class="tl" style="margin:12px 0 0">${BIP?'<button data-act="insx">閉じる</button><button class="pri" data-act="insg">追加する</button>':'<button data-act="insx" style="grid-column:1/-1">閉じる</button>'}</div>`}
 addEventListener('appinstalled',()=>{ui.ins=1;uiS();insCard()});
-/* --- はじめての画面: データの読み込みへ案内 --- */
-{const o=guide;guide=function(){o();const g=$('#gd');if(g&&!g.querySelector('[data-act=bkin]'))g.querySelector('.tl').insertAdjacentHTML('beforebegin','<button data-act="bkin" style="width:100%;margin-top:12px">前に使っていたデータを読み込む</button>')}}
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('button[data-act]'),a=t&&t.dataset.act;if(a==='bkout')bkOut();else if(a==='bkin')bkIn();else if(a==='bkz'){LS.setItem(BK,JSON.stringify({...bkInfo(),z:Date.now()+6048e5}));bkNag()}else if(a==='insx'){ui.ins=1;uiS();insCard()}else if(a==='insg'&&BIP){const b=BIP;b.prompt();b.userChoice.then(r=>{BIP=null;if(r.outcome==='accepted'){ui.ins=1;uiS()}insCard()})}});
-$('#hp').insertAdjacentHTML('afterbegin','<dt>データの保存とバックアップ</dt><dd>入力はこのスマホの中に自動で保存され、圏外でも使えます。「条件」の画面でレース名の右にある「一覧」を押し、「データを書き出す」を選ぶと、レースと馬データを1つのファイルに残せます。別のスマホでは「データを読み込む」でそのファイルを選びます。アプリをホーム画面から削除すると、データも消えることがあります。</dd>');
-$('#hp').insertAdjacentHTML('afterend',`<p class="m" style="text-align:center">RACING SEER アプリ版 ${APPV}</p>`);
+$('#hp').insertAdjacentHTML('afterbegin','<dt>データの保存</dt><dd>入力したレースと馬のデータは、いま使っている端末の中だけに自動で保存され、圏外でも使えます。ほかの人や外部に送られることはありません。アプリをホーム画面から削除したり、ブラウザのデータを消したりすると、保存したデータも消えることがあります。</dd>');
+$('#hp').insertAdjacentHTML('afterend',`<p class="m" id="apv" style="text-align:center;padding:14px 0;margin:0;-webkit-user-select:none;user-select:none">RACING SEER アプリ版 ${APPV}</p>`);
 insCard();guide();bkNag();
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
 /* --- 圏外対応と更新 --- */
